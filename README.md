@@ -21,8 +21,13 @@
 - [sample-spring-reactive](https://github.com/piomin/sample-spring-reactive)⭐: spring-boot, spring-webflux, mongodb
 - [sample-spring-boot-graalvm](https://github.com/piomin/sample-spring-boot-graalvm)⭐: spring-boot, H2, hoverfly, graalvm, spring-data-jpa
 - [sample-spring-boot-web](https://github.com/piomin/sample-spring-boot-web)⭐: spring-boot, springdoc, loki
-- [sample-spring-boot-web](https://github.com/piomin/sample-spring-boot-with-db)⭐: spring-boot, postgres, arconia
+- [sample-spring-boot-with-db](https://github.com/piomin/sample-spring-boot-with-db)⭐: spring-boot, postgres, arconia
 - [sample-spring-modulith](https://github.com/piomin/sample-spring-modulith)⭐: spring-boot, spring-modulith, spring-data, H2
+- [sample-spring-kafka-transactions](https://github.com/piomin/sample-spring-kafka-transactions)⭐: spring-boot, kafka, spring-kafka, kafka-transactions, spring-data-jpa
+- [sample-spring-elasticsearch](https://github.com/piomin/sample-spring-elasticsearch)⭐: spring-boot, spring-data, elasticsearch
+- [sample-spring-webflux](https://github.com/piomin/sample-spring-webflux)⭐: spring-boot, spring-webflux, reactor, netty, webclient
+- [sample-api-versioning](https://github.com/piomin/sample-api-versioning)⭐: spring-boot, spring-mvc, api-versioning, swagger
+- [sample-spring-bluegreen-with-db](https://github.com/piomin/sample-spring-bluegreen-with-db)⭐: spring-boot, kubernetes, istio, liquibase, bluegreen-deployment
 - [sample-springboot-dekorate-istio](https://github.com/piomin/sample-springboot-dekorate-istio)⭐: spring-boot, kubernetes, jib, dekorate
 - [sample-camel-spring-boot](https://github.com/piomin/sample-camel-spring-boot)⭐: spring-boot, camel, zipkin
 - [sample-spring-jpa-streamer](https://github.com/piomin/sample-spring-jpa-streamer)⭐: spring-boot, spring-data-jpa, jpa-streamer, H2
@@ -39,15 +44,16 @@
 - [sample-spring-redis](https://github.com/piomin/sample-spring-redis)⭐: spring-boot, redis, spring-data-redis, lettuce
 - [sample-redis-microservices](https://github.com/piomin/sample-redis-microservices)⭐: spring-boot, redis, spring-data-redis, spring-cloud-config
 - [sample-jasperreport-boot](https://github.com/piomin/sample-jasperreport-boot)⭐: spring-boot, spring-data-jpa, jasper-reports, H2
-- [sample-nomad-java-services](https://github.com/piomin/sample-nomad-java-services)⭐: spring-boot, consul, nomad
 - [spring-boot-istio](https://github.com/piomin/spring-boot-istio)⭐: spring-boot, library, istio, kubernetes-client
 - [sample-testing-microservices](https://github.com/piomin/sample-testing-microservices): spring-boot, spring-cloud, pact, gatling, hoverfly
-- [sample-nomad-java-services](https://github.com/piomin/sample-nomad-java-services)⭐: spring-boot, sporing-cloud, consul, spring-cloud-consul, nomad
+- [sample-nomad-java-services](https://github.com/piomin/sample-nomad-java-services)⭐: spring-boot, spring-cloud, consul, spring-cloud-consul, nomad
 - [sample-spring-boot-autoscaler](https://github.com/piomin/sample-spring-boot-autoscaler)⭐: spring-boot, spring-cloud, eureka, spring-boot-actuator
 - [sample-spring-boot-graphql](https://github.com/piomin/sample-spring-boot-graphql)⭐: spring-boot, H2, netflix-dgs, hibernate, spring-graphql
 - [sample-spring-security-microservices](https://github.com/piomin/sample-spring-security-microservices): spring-boot, oauth2, ssl, kubernetes, cert-manager
 
 ## AI
+- [claude-ai-spring-boot](https://github.com/piomin/claude-ai-spring-boot): claude-code, spring-boot, docker, flyway, junit, jwt, kubernetes, postgres, testcontainers
+- [ai-software-factory](https://github.com/piomin/ai-software-factory): ai, claude-code, opencode, tekton, vllm, kubernetes, openshift
 - [spring-ai-showcase](https://github.com/piomin/spring-ai-showcase): spring-boot, spring-ai, openai, H2
 - [spring-ai-apps](https://github.com/piomin/spring-ai-apps): spring-boot, spring-ai, mcp
 - [quarkus-ai-showcase](https://github.com/piomin/quarkus-ai-showcase): quarkus, quarkus-langchain4j, openai, H2
@@ -55,6 +61,8 @@
 
 ## Spring Cloud
 
+- [sample-message-driven-microservices](https://github.com/piomin/sample-message-driven-microservices)⭐: spring-boot, spring-cloud, spring-cloud-stream, rabbitmq, kafka
+- [sample-spring-chaosmonkey](https://github.com/piomin/sample-spring-chaosmonkey)⭐: spring-boot, spring-cloud, chaos-monkey, chaos-engineering
 - [sample-spring-cloud-testing](https://github.com/piomin/sample-spring-cloud-testing): spring-boot, spring-cloud, eureka, mongodb, pact, spring-cloud-gateway, spring-cloud-contract
 - [sample-spring-cloud-webflux](https://github.com/piomin/sample-spring-cloud-webflux)⭐: spring-boot, spring-cloud, eureka, spring-webflux, spring-cloud-gateway, mongodb
 - [sample-spring-cloud-consul](https://github.com/piomin/sample-spring-cloud-consul)⭐: spring-boot, spring-cloud, consul, openfeign, hoverfly, otel
@@ -72,7 +80,6 @@
 - [sample-spring-oauth2-microservices](https://github.com/piomin/sample-spring-oauth2-microservices): spring-boot, spring-cloud, spring-security, eureka, zuul, spring-security-oauth2
 - [sample-spring-cloud-contract-ci](https://github.com/piomin/sample-spring-cloud-contract-ci): spring-boot, spring-cloud, spring-cloud-contract
 - [sample-spring-cloud-config-bus](https://github.com/piomin/sample-spring-cloud-config-bus)⭐: spring-boot, spring-cloud, spring-cloud-config, rabbitmq
-- [sample-spring-cloud-stream-kafka](https://github.com/piomin/sample-spring-cloud-stream-kafka)⭐: spring-boot, spring-cloud, kafka, kafka-streams, spring-cloud-stream
 - [sample-spring-cloud-security](https://github.com/piomin/sample-spring-cloud-security): spring-boot, spring-cloud, spring-security, vault, oauth2
 - [sample-spring-cloud-pcf](https://github.com/piomin/sample-spring-cloud-pcf)⚠️: spring-boot, spring-cloud, ribbon, eureka, feign, pcf
 - [sample-spring-cloud-azure](https://github.com/piomin/sample-spring-cloud-azure)️: spring-boot, spring-cloud, spring-cloud-azure, azure-spring-apps, azure-pipelines, azure-function, cosmosdb
@@ -99,6 +106,7 @@
 
 ## Kubernetes
 
+- [sample-istio-services](https://github.com/piomin/sample-istio-services)⭐: istio, kubernetes, minikube, spring-boot, service-mesh
 - [openshift-cluster-config](https://github.com/piomin/openshift-cluster-config)⭐: openshift, argocd, helm, acm, openshift-operators
 - [helm-charts](https://github.com/piomin/helm-charts)⭐: helm, kubernetes, spring-boot
 - [kubernetes-config-argocd](https://github.com/piomin/kubernetes-config-argocd): argocd, kubernetes, vcluster, helm, cert-manager
