@@ -134,7 +134,7 @@ jobs:
         run: |
           gh label create "$AUTOFIX_LABEL" -R "${{ matrix.pr.repo }}" --color 5319e7 \
             --description "Claude Code attempted to fix this PR" --force
-          gh pr edit "${{ matrix.pr.number }}" -R "${{ matrix.pr.repo }}" --add-label "$AUTOFIX_LABEL"
+          gh api -X POST "repos/${{ matrix.pr.repo }}/issues/${{ matrix.pr.number }}/labels" -f "labels[]=$AUTOFIX_LABEL"
 
       - name: Checkout PR branch
         uses: actions/checkout@v4
@@ -220,7 +220,7 @@ jobs:
              Skip pure style preferences and large rewrites.
 
           3. REVIEW. Post ONE PR comment in English with
-             `gh pr comment "$PR_NUMBER" -R "$REPO" --body-file <file>`, starting with
+             `gh api "repos/$REPO/issues/$PR_NUMBER/comments" -F body=@<file>`, starting with
              "### Claude Code review", with these sections:
              - Summary: what the PR changes and the risk level.
              - Failures: root cause of each failed check.
@@ -241,7 +241,7 @@ jobs:
           5. PUSH. `git push origin HEAD:"$PR_BRANCH"`. Never force-push, never merge, never approve
              the PR, never touch other branches.
 
-          6. REPORT. Post a final PR comment in English starting with "### Claude Code implementation"
+          6. REPORT. Post a final PR comment (same way) in English starting with "### Claude Code implementation"
              that lists each numbered review item as done / skipped (with the reason), and, if you could not
              fully fix the failures, what is blocking and what a human should do.
           EOF
@@ -249,4 +249,4 @@ jobs:
           claude -p "$(cat "$RUNNER_TEMP/prompt.md")" \
             --max-turns 150 \
             --permission-mode acceptEdits \
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api:*),Bash(curl:*),Bash(mvn:*),Bash(./mvnw:*),Bash(gradle:*),Bash(./gradlew:*),Bash(jq:*),Bash(cat:*),Bash(ls:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh api:*),Bash(curl:*),Bash(mvn:*),Bash(./mvnw:*),Bash(gradle:*),Bash(./gradlew:*),Bash(jq:*),Bash(cat:*),Bash(ls:*)"
