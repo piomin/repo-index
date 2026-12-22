@@ -8,7 +8,7 @@ This repository is an index of all the repositories I maintain. It also keeps th
 
 Repositories marked with ⭐ keep their dependencies up to date automatically:
 
-1. **Renovate** runs in each repository, looks up new versions in Maven Central and opens a pull request for every update. Optionally it also checks a Maven repository from [Project Lightwell](https://www.redhat.com/en/lightwell) for patch/minor security fixes, instead of jumping to the latest release.
+1. **Renovate** runs in each repository, looks up new versions in Maven Central and opens a pull request for every update. 
 2. **CircleCI** builds the pull request and runs the tests, **SonarQube** scans it.
 3. If the checks pass, patch and minor updates are **merged automatically**. Major updates wait for my approval.
 4. If the build, the tests or the SonarQube scan fail, the pull request is picked up by a scheduled **GitHub Actions** workflow ([`renovate-pr-fixer.yml`](.github/workflows/renovate-pr-fixer.yml)). Every 6 hours it scans the open Renovate pull requests of all my repositories and starts **Claude Code** on the failing ones.
