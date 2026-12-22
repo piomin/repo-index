@@ -8,11 +8,11 @@ This repository is an index of all the repositories I maintain. It also keeps th
 
 Repositories marked with ⭐ keep their dependencies up to date automatically:
 
-1. **Renovate** runs in each repository, looks up new versions in Maven Central and opens a pull request for every update. 
+1. **Renovate** is installed as a GitHub App and enabled per repository. In each repository it looks up new versions in Maven Central and opens a pull request for every update. Optionally it also checks a Maven repository from [Project Lightwell](https://www.redhat.com/en/lightwell) for patch/minor security fixes, instead of jumping to the latest release.
 2. **CircleCI** builds the pull request and runs the tests, **SonarQube** scans it.
 3. If the checks pass, patch and minor updates are **merged automatically**. Major updates wait for my approval.
-4. If the build, the tests or the SonarQube scan fail, the pull request is picked up by a scheduled **GitHub Actions** workflow ([`renovate-pr-fixer.yml`](.github/workflows/renovate-pr-fixer.yml)). Every 6 hours it scans the open Renovate pull requests of all my repositories and starts **Claude Code** on the failing ones.
-5. Claude Code posts a review of the pull request, fixes the failures, applies safe code improvements and pushes at most two commits to the same pull request. Each pull request gets one attempt, marked with the `claude-autofix` label. The build runs again and I give the final approval.
+4. If the build, the tests or the SonarQube scan fail, the pull request is picked up by one global, scheduled **GitHub Actions** workflow ([`renovate-pr-fixer.yml`](.github/workflows/renovate-pr-fixer.yml)). Every 6 hours it collects the failed Renovate pull requests from all my repositories and starts **Claude Code** on each of them.
+5. Claude Code runs a read-only **reviewer subagent** that finds the root cause of the failure, checks for conflicts and scans the codebase for improvements. The agent posts that review on the pull request, fixes the failures and conflicts, applies safe improvements and pushes at most two commits to the same pull request. Each pull request gets one attempt, marked with the `claude-autofix` label. The build runs again and I give the final approval.
 
 ## Repositories
 
