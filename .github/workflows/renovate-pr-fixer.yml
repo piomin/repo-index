@@ -208,6 +208,8 @@ jobs:
                (`pullRequest=$PR_NUMBER`) to list the issues / failed quality gate conditions.
              Also look for breaking changes of the updated dependencies that affect this codebase
              (removed/renamed APIs, changed defaults, new minimum Java/runtime version, transitive changes).
+             Also check whether the PR conflicts with its base branch:
+             `gh pr view "$PR_NUMBER" -R "$REPO" --json baseRefName,mergeable,mergeStateStatus`.
 
           2. MODERNIZATION SCAN. Go through the WHOLE codebase (not only the files touched by the PR) and
              look for places where a newer feature would replace an old construct or make the code
@@ -226,12 +228,17 @@ jobs:
              - Summary: what the PR changes and the risk level.
              - Failures: root cause of each failed check.
              - Required changes: a numbered list of what must be changed to make the PR green.
+             - Conflicts: whether the PR conflicts with the base branch and what has to be resolved.
              - Improvements: a numbered list of the modernization/performance findings from step 2
                (file and line, what to change and why).
              Number every item so that it can be referenced later.
 
           4. IMPLEMENT. Implement ALL the changes from the review in this same PR branch, but keep the
              history short: make AT MOST TWO commits in total, never one commit per change.
+             - If the PR conflicts with its base branch, resolve the conflicts first: `git fetch origin`,
+               then `git merge origin/<baseRefName>` and resolve every conflict so that the dependency
+               update is kept and the changes from the base branch are preserved. This single merge
+               commit does not count towards the two-commit limit. Never rebase or force-push.
              - First apply the required changes, run the full local build and tests, then create
                commit 1 (e.g. "fix: adapt to <dependency> <version>") containing all of them.
                Skip this commit if there were no required changes.
@@ -249,7 +256,7 @@ jobs:
              the PR, never touch other branches.
 
           6. REPORT. Post a final PR comment (same way) in English starting with "### Claude Code implementation"
-             that lists each numbered review item as done / skipped (with the reason), and, if you could not
+             that lists each numbered review item as done / skipped (with the reason), how any merge conflicts were resolved, and, if you could not
              fully fix the failures, what is blocking and what a human should do.
           EOF
 
