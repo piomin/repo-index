@@ -1,5 +1,7 @@
 # List of my repositories with topics
 
+This repository is an index of all the repositories I maintain. It also keeps them up to date: a scheduled GitHub Actions workflow in this repo runs an AI agent (Claude Code) that fixes failing dependency updates in the other repositories.
+
 ![Dependency update pipeline](docs/dependency-update-pipeline.svg)
 
 ## Automated dependency updates
