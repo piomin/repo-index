@@ -229,16 +229,22 @@ jobs:
                (file and line, what to change and why).
              Number every item so that it can be referenced later.
 
-          4. IMPLEMENT. Implement ALL the changes from the review in this same PR branch:
-             first the required changes, then the improvements. Use a separate commit per logical change
-             (e.g. "fix: adapt to <dependency> <version>", "refactor: use <feature> in <class>").
+          4. IMPLEMENT. Implement ALL the changes from the review in this same PR branch, but keep the
+             history short: make AT MOST TWO commits in total, never one commit per change.
+             - First apply the required changes, run the full local build and tests, then create
+               commit 1 (e.g. "fix: adapt to <dependency> <version>") containing all of them.
+               Skip this commit if there were no required changes.
+             - Then apply the improvements, run the full build and tests again, then create commit 2
+               (e.g. "refactor: modernize code and apply review improvements") containing all of them,
+               with the details in the commit body. Skip it if there were no improvements.
+             Do not commit while working, only after the build and tests pass. If an improvement breaks
+             the build or tests and you cannot fix it quickly, discard that change from the working tree
+             before committing and mark it as skipped in the report.
              Rules: do not weaken or delete tests, do not disable quality gates, do not bump unrelated
              dependencies, do not revert the dependency update itself unless it is clearly impossible to
-             support it (explain why if so). Run the full local build and tests after the required changes and
-             again after the improvements. If an improvement breaks the build or tests and you cannot fix it
-             quickly, drop that change (`git revert` / reset your own commit) and mark it as skipped in the report.
+             support it (explain why if so).
 
-          5. PUSH. `git push origin HEAD:"$PR_BRANCH"`. Never force-push, never merge, never approve
+          5. PUSH. Push once, after the last commit: `git push origin HEAD:"$PR_BRANCH"`. Never force-push, never merge, never approve
              the PR, never touch other branches.
 
           6. REPORT. Post a final PR comment (same way) in English starting with "### Claude Code implementation"
